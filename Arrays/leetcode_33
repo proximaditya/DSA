@@ -37,6 +37,7 @@ nums is an ascending array that is possibly rotated.
 
 Approach similar to binary search think for sorted side in which search and operate atleast.
 
+
 class Solution {
 public:
     int search(vector<int>& nums, int target) {
@@ -48,13 +49,20 @@ public:
             if(nums[mid]==target) return mid;
             if(nums[st]<=nums[mid]){//left sort
               if(nums[st]<=target && target<=nums[mid]){
-                end=mid-1
+                end=mid-1;
               }
+              else{ st= mid+1; }
             }
             else{//right sort
-
+                if(nums[mid]<=target && target<=nums[end]){
+                    st=mid+1;
+                }
+                else{ 
+                    end=mid-1;
+                    }
             }
 
         }
+        return -1;
     }
 };
